@@ -1,6 +1,6 @@
 # ESP-32 First Step
 
-A beginner-friendly ESP32 starter project using [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/index.html). The program prints **"Hello, World!"** to the serial monitor once per second.
+A beginner-friendly ESP32 starter project using [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/index.html). The program prints **"Hello, World!"** to the serial monitor and blinks the onboard LED once per second.
 
 ---
 
@@ -60,6 +60,8 @@ You should see the following output in the monitor:
 ```
 Hello, World!
 ```
+
+The example also toggles the onboard LED on `GPIO2`, which is the usual built-in LED pin on many ESP32 dev boards. If your board uses a different LED pin, update `BLINK_GPIO` in `main/hello_world_main.c`.
 
 > **Tip:** You can build, flash, and open the monitor in one step with the **ESP-IDF: Build, Flash and Start a Monitor on your Device** command.
 
