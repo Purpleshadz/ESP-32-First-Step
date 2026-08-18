@@ -5,6 +5,8 @@
 
 #define BLINK_GPIO GPIO_NUM_2
 
+
+
 void app_main(void)
 {
     gpio_reset_pin(BLINK_GPIO);

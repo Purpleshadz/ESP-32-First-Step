@@ -1,6 +1,6 @@
 # ESP-32 First Step
 
-A beginner-friendly ESP32 starter project using [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/index.html). The program prints **"Hello, World!"** to the serial monitor and blinks the onboard LED once per second.
+A beginner-friendly ESP32 starter project using [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/index.html). The project includes a simple blinking example and a potentiometer-controlled LED example.
 
 ---
 
@@ -55,13 +55,15 @@ To change any project settings (e.g. log level, FreeRTOS tick rate), press `Ctrl
 - Click the **Monitor** button (🖥️) in the status bar, **or**
 - Press `Ctrl+Shift+P` / `Cmd+Shift+P` and run **ESP-IDF: Monitor your Device**.
 
-You should see the following output in the monitor:
+The `hello_world_main.c` example prints the following output in the monitor:
 
 ```
 Hello, World!
 ```
 
-The example also toggles the onboard LED on `GPIO2`, which is the usual built-in LED pin on many ESP32 dev boards. If your board uses a different LED pin, update `BLINK_GPIO` in `main/hello_world_main.c`.
+The `first_step_main.c` example uses a potentiometer to control the flashing speed of the onboard LED. It reads the potentiometer through ADC1 channel 6, toggles the LED on `GPIO2`, and uses the ADC reading to calculate the delay between each toggle. Turning the potentiometer changes the delay and therefore changes how quickly the LED flashes. The program also logs the raw ADC value to the serial monitor.
+
+`GPIO2` is the usual built-in LED pin on many ESP32 development boards. The potentiometer should be connected to the ADC input configured as `ADC_CHANNEL_6`; the exact physical GPIO depends on the ESP32 variant and board. If your board uses a different LED pin or ADC input, update `BLINK_GPIO` or `ADC_PIN` in `main/first_step_main.c`.
 
 > **Tip:** You can build, flash, and open the monitor in one step with the **ESP-IDF: Build, Flash and Start a Monitor on your Device** command.
 
@@ -74,7 +76,8 @@ ESP-32-First-Step/
 ├── CMakeLists.txt          # Top-level CMake file (required by ESP-IDF)
 ├── main/
 │   ├── CMakeLists.txt      # Component CMake file
-│   └── hello_world_main.c  # Application entry point
+│   ├── first_step_main.c   # Potentiometer-controlled LED example
+│   └── hello_world_main.c  # Hello World and blinking example
 └── README.md
 ```
 

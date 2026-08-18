@@ -1,2 +1,2 @@
-idf_component_register(SRCS "hello_world_main.c"
+idf_component_register(SRCS "first_step_main.c"
                        INCLUDE_DIRS "")
